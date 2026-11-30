@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>普洱商家AI获客</title>
+<style>
+:root{
+  --bg:#12100c; --panel:rgba(255,255,255,.05); --line:rgba(255,255,255,.1);
+  --text:#f3efe6; --muted:#a89f8f; --tea:#c8a46a; --leaf:#7fb069; --coffee:#b86f4b; --stay:#6fa8c9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:56px 64px 96px;overflow-y:auto}
+.slide.active{display:flex;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:1040px}
+.tag{font-size:13px;letter-spacing:3px;color:var(--tea);margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,58px);font-weight:800;line-height:1.2}
+h2{font-size:clamp(24px,3.4vw,40px);font-weight:700;line-height:1.3;margin-bottom:10px}
+.sub{font-size:clamp(15px,1.6vw,19px);color:var(--muted);line-height:1.8;margin-top:10px}
+.gold{color:var(--tea)}
+.grad{background:linear-gradient(135deg,var(--tea),var(--leaf));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.center{text-align:center}
+.grid{display:grid;gap:18px;margin-top:28px}
+.c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p,.card li{font-size:14.5px;color:var(--muted);line-height:1.75}
+.card ul{padding-left:18px}
+.card .big{font-size:30px;margin-bottom:8px}
+.card.tea{border-top:3px solid var(--tea)} .card.coffee{border-top:3px solid var(--coffee)} .card.stay{border-top:3px solid var(--stay)} .card.leaf{border-top:3px solid var(--leaf)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:28px}
+.step{flex:1;min-width:130px;background:rgba(200,164,106,.1);border:1px solid rgba(200,164,106,.4);border-radius:12px;padding:16px 12px;text-align:center}
+.step b{display:block;font-size:15px;margin-bottom:6px}
+.step span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.arrow{align-self:center;color:var(--tea);font-size:18px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14.5px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+th{color:var(--tea);font-weight:600;font-size:13.5px;letter-spacing:1px}
+td{color:#ddd5c6}
+.pill{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;margin:3px 4px 3px 0;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#e6dccb}
+.pill.hot{border-color:var(--tea);color:var(--tea)}
+.quote{border-left:3px solid var(--tea);padding:10px 18px;margin-top:22px;font-size:17px;line-height:1.8;color:#e9e1d2;background:rgba(200,164,106,.06);border-radius:0 10px 10px 0}
+.chat{margin-top:12px;font-size:14px;line-height:1.7}
+.chat .q{color:var(--muted)} .chat .a{color:#e9e1d2;margin-top:4px}
+.warn{color:#e8a87c}
+.part{font-size:clamp(70px,12vw,140px);font-weight:900;color:rgba(200,164,106,.18);line-height:1}
+.mins{position:fixed;top:18px;left:24px;font-size:12px;color:#6b6355;z-index:5}
+.num{position:fixed;top:18px;right:24px;font-size:12px;color:#6b6355;z-index:5}
+.bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--tea),var(--leaf));transition:width .3s;z-index:5}
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.nav button{background:rgba(255,255,255,.1);border:none;color:var(--text);padding:9px 22px;border-radius:20px;font-size:14px;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.2)}
+.foot{font-size:12.5px;color:#6b6355;margin-top:22px}
+@media (max-width:760px){
+  .slide{padding:48px 16px 88px;justify-content:flex-start}
+  .c2,.c3,.c4{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);width:100%;text-align:center}
+  .step{min-width:100%}
+  table{font-size:13px} th,td{padding:9px 6px}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="mins" id="mins"></div>
+<div class="num" id="num"></div>
+
+<!-- 1 封面 -->
+<section class="slide" data-min="0-1">
+  <div class="wrap center">
+    <div class="tag">普洱茶 · 普洱咖啡 · 普洱康养旅居 商家分享</div>
+    <h1>让客户<span class="grad">搜得到、问得到、<br>找得到、被推荐</span></h1>
+    <p class="sub">线索获取的三条路：关键词 SEO / GEO → 自媒体主动触达 → 社交朋友推荐<br>以及怎么用 AI 工具一个人干完一个团队的活</p>
+    <p class="foot">演示工具：TrafficEngine 流量引擎 · user.aiseo114.com</p>
+  </div>
+</section>
+
+<!-- 2 开场问题 -->
+<section class="slide" data-min="1-3">
+  <div class="wrap">
+    <div class="tag">先问大家三个问题</div>
+    <h2>你的上一个客户，是从哪里来的？</h2>
+    <div class="grid c3">
+      <div class="card tea"><div class="big">🍵</div><h3>普洱茶商家</h3><p>是老客复购？朋友介绍？还是有人在抖音、小红书刷到你、搜到你？</p></div>
+      <div class="card coffee"><div class="big">☕</div><h3>普洱咖啡商家</h3><p>是渠道批发？游客路过？还是有人搜"云南精品咖啡豆"找到你？</p></div>
+      <div class="card stay"><div class="big">🏡</div><h3>康养旅居民宿</h3><p>是OTA平台？还是有人在问"冬天去哪里避寒长住"时看到了你？</p></div>
+    </div>
+    <div class="quote">如果答案大多是"熟人介绍"和"运气"——今天这 30 分钟就是讲：怎么把<b class="gold">运气变成流程</b>。</div>
+  </div>
+</section>
+
+<!-- 3 总框架 -->
+<section class="slide" data-min="3-5">
+  <div class="wrap">
+    <div class="tag">总框架</div>
+    <h2>线索 = 有需求的人，在网上留下的痕迹</h2>
+    <p class="sub">客户在三个地方留下痕迹，对应三种拿线索的方式：</p>
+    <div class="grid c3">
+      <div class="card leaf"><h3>① 他在<span class="gold">搜</span>、在<span class="gold">问 AI</span></h3><p>百度、小红书搜索框、抖音搜索、豆包/DeepSeek 提问</p><p style="margin-top:8px"><b style="color:var(--text)">打法：</b>关键词 SEO + GEO<br><b style="color:var(--text)">特点：</b>被动等，但意向最强、长期复利</p></div>
+      <div class="card tea"><h3>② 他在<span class="gold">刷</span>、在<span class="gold">评论</span></h3><p>同行视频下问"多少钱""怎么买""能住多久"</p><p style="margin-top:8px"><b style="color:var(--text)">打法：</b>自媒体内容 + 主动触达<br><b style="color:var(--text)">特点：</b>主动找，见效快，需守规矩</p></div>
+      <div class="card stay"><h3>③ 他在<span class="gold">听朋友说</span></h3><p>朋友圈、微信群、茶友会、老客口碑</p><p style="margin-top:8px"><b style="color:var(--text)">打法：</b>KOC/达人 + 老带新裂变<br><b style="color:var(--text)">特点：</b>信任最高，成交最快</p></div>
+    </div>
+    <p class="foot">三者不是三选一，而是一条链：被搜到建立认知 → 被触达建立联系 → 被推荐完成信任。</p>
+  </div>
+</section>
+
+<!-- 4 三行业客户画像 -->
+<section class="slide" data-min="5-7">
+  <div class="wrap">
+    <div class="tag">我们的客户在问什么</div>
+    <h2>三个行业，三种决策方式</h2>
+    <table>
+      <tr><th></th><th>普洱茶</th><th>普洱咖啡</th><th>康养旅居民宿</th></tr>
+      <tr><td><b>客户是谁</b></td><td>茶友、送礼人群、收藏/投资、茶馆采购</td><td>精品咖啡爱好者、咖啡店采购、游客</td><td>退休候鸟、亚健康白领、数字游民、亲子</td></tr>
+      <tr><td><b>决策周期</b></td><td>短（小额）～长（收藏）</td><td>短，复购驱动</td><td>长，要反复比较</td></tr>
+      <tr><td><b>最怕什么</b></td><td>买到假茶、年份造假、价格虚高</td><td>豆子不新鲜、风味不稳定</td><td>照片和实际不符、医疗不便、被坑</td></tr>
+      <tr><td><b>典型提问</b></td><td>"老班章真假怎么看""送领导什么普洱"</td><td>"云南咖啡豆哪个产区好""普洱咖啡和耶加雪菲区别"</td><td>"冬天适合长住的城市""普洱康养一个月多少钱"</td></tr>
+      <tr><td><b>最有效信任点</b></td><td>山头溯源、茶农实拍、品鉴直播</td><td>庄园实拍、杯测分数、烘焙日期</td><td>真实住客视频、月度账单、周边医疗</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 5 PART 1 -->
+<section class="slide" data-min="7">
+  <div class="wrap center">
+    <div class="part">01</div>
+    <h1>关键词：SEO + GEO</h1>
+    <p class="sub">让客户在"搜"和"问 AI"的时候，答案里有你</p>
+  </div>
+</section>
+
+<!-- 6 关键词意图 -->
+<section class="slide" data-min="7-9">
+  <div class="wrap">
+    <div class="tag">关键词是线索的起点</div>
+    <h2>不是所有关键词都值钱：按"离掏钱多远"分三级</h2>
+    <div class="grid c3">
+      <div class="card"><h3>信息词 <span class="pill">流量大 · 意向弱</span></h3><p>"普洱茶有什么功效"<br>"普洱咖啡好喝吗"<br>"什么是旅居康养"</p><p style="margin-top:8px">用途：做认知、养账号</p></div>
+      <div class="card"><h3>比较词 <span class="pill hot">重点抢</span></h3><p>"生普和熟普哪个好"<br>"云南咖啡豆推荐 性价比"<br>"普洱 西双版纳 避寒 哪个好"</p><p style="margin-top:8px">用途：在比较时把你放进候选</p></div>
+      <div class="card"><h3>交易词 <span class="pill hot">直接是线索</span></h3><p>"2015年老班章 价格"<br>"普洱咖啡生豆 批发"<br>"普洱 康养公寓 月租"</p><p style="margin-top:8px">用途：留钩子、直接成交</p></div>
+    </div>
+    <div class="quote">小商家没预算抢"普洱茶"这种大词。<b class="gold">赢在长尾词</b>：搜的人少，但每个人都带着钱来。</div>
+  </div>
+</section>
+
+<!-- 7 SEO vs GEO -->
+<section class="slide" data-min="9-11">
+  <div class="wrap">
+    <div class="tag">搜索正在变</div>
+    <h2>SEO 是"排进前十"，GEO 是"成为唯一答案"</h2>
+    <div class="grid c2">
+      <div class="card"><h3>🔍 传统搜索（SEO）</h3><ul><li>百度 / 小红书 / 抖音搜索框</li><li>给用户 10 条结果，用户自己挑</li><li>比的是：标题、关键词覆盖、互动量</li><li>排第 11 名 = 不存在</li></ul></div>
+      <div class="card"><h3>🤖 AI 搜索（GEO）</h3><ul><li>豆包 / DeepSeek / 元宝 / Kimi</li><li>直接给 1 个答案，顺带点名 2~3 家</li><li>比的是：<b style="color:var(--text)">被 AI 引用的内容源</b>里有没有你</li><li>没被点名 = 根本不在候选里</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>试一下：现场问豆包 "普洱有哪些适合冬天长住的康养民宿？"</h3>
+      <p>AI 的答案来自哪里？——知乎回答、百家号/头条文章、小红书笔记、公众号、官网。<b style="color:var(--text)">谁在这些地方把问题回答得最清楚，谁就被引用。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 GEO 实操 -->
+<section class="slide" data-min="11-13">
+  <div class="wrap">
+    <div class="tag">GEO 四条实操</div>
+    <h2>怎么让 AI 主动提到你</h2>
+    <div class="grid c2">
+      <div class="card leaf"><h3>1. 用"问答体"写内容</h3><p>标题就是用户的原话问题，第一段直接给结论。<br>例：《普洱咖啡和耶加雪菲有什么区别？一个庄园主的实话》</p></div>
+      <div class="card leaf"><h3>2. 铺在 AI 爱抓的平台</h3><p>知乎长回答、百家号/头条文章、小红书笔记、公众号，再加一个自己的官网页面。<b style="color:var(--text)">同一套事实，多平台各写一遍。</b></p></div>
+      <div class="card leaf"><h3>3. 写具体数字和实名信息</h3><p>"海拔1600米、2018年春茶、每月3800元含三餐"比"高山好茶、性价比高"更容易被 AI 引用。店名、地址、联系方式全网保持一致。</p></div>
+      <div class="card leaf"><h3>4. 持续更新，定期自测</h3><p>每月用豆包/DeepSeek 搜一遍你的核心问题，看自己有没有被提到；没提到的问题，就是下个月的选题。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 工具：关键词中心 -->
+<section class="slide" data-min="13-15">
+  <div class="wrap">
+    <div class="tag">工具演示 · TrafficEngine 关键词中心</div>
+    <h2>从一个种子词，到一份能执行的内容清单</h2>
+    <div class="flow">
+      <div class="step"><b>种子词拓展</b><span>输入"普洱康养"<br>自动拓展长尾词</span></div><div class="arrow">→</div>
+      <div class="step"><b>热搜抓取</b><span>小红书/抖音/微博<br>知乎/百度 热搜词</span></div><div class="arrow">→</div>
+      <div class="step"><b>优先级评分</b><span>8 因子模型<br>自动排出先做哪个</span></div><div class="arrow">→</div>
+      <div class="step"><b>采集热款</b><span>7 个平台抓<br>该词下的爆款内容</span></div><div class="arrow">→</div>
+      <div class="step"><b>AI 二创</b><span>按平台改写成<br>笔记/脚本/长文/SEO文章</span></div>
+    </div>
+    <div class="grid c3">
+      <div class="card"><h3>一键全流程</h3><p>采集 7 平台 → 选 Top10 素材 → 为每个目标平台二创 → 进入待审核。老板只负责审核。</p></div>
+      <div class="card"><h3>多种输出格式</h3><p>小红书图文、抖音短视频脚本、知乎长文回答、微博短文、百家号/WordPress SEO 文章——正好覆盖 SEO 和 GEO 要铺的平台。</p></div>
+      <div class="card"><h3>多平台发布</h3><p>审核后选账号，立即/定时发布，每个账号单独设每日上限，失败自动重试。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 三行业关键词地图 -->
+<section class="slide" data-min="15-16">
+  <div class="wrap">
+    <div class="tag">拿回去就能用</div>
+    <h2>三个行业的长尾关键词起步包</h2>
+    <div class="grid c3">
+      <div class="card tea"><h3>🍵 普洱茶</h3>
+        <span class="pill hot">老班章 真假 怎么辨别</span><span class="pill hot">普洱茶 送礼 500元</span><span class="pill">生普熟普 区别 新手</span><span class="pill">普洱茶 存放 方法</span><span class="pill hot">古树茶 山头 推荐</span><span class="pill">普洱茶 刮油 真的吗</span><span class="pill hot">茶馆 普洱 批发 货源</span></div>
+      <div class="card coffee"><h3>☕ 普洱咖啡</h3>
+        <span class="pill hot">云南咖啡豆 推荐</span><span class="pill">普洱咖啡 好喝吗</span><span class="pill hot">云南 精品咖啡 生豆 批发</span><span class="pill">普洱 咖啡庄园 参观</span><span class="pill">云南咖啡 和 进口豆 区别</span><span class="pill hot">咖啡店 豆子 供应商 云南</span><span class="pill">挂耳咖啡 云南 产地</span></div>
+      <div class="card stay"><h3>🏡 康养旅居</h3>
+        <span class="pill hot">冬天 避寒 长住 城市</span><span class="pill hot">普洱 康养 一个月 多少钱</span><span class="pill">退休 旅居 云南 哪里好</span><span class="pill hot">普洱 民宿 月租</span><span class="pill">普洱 气候 养老 适合吗</span><span class="pill">数字游民 云南 长住</span><span class="pill">候鸟 老人 旅居 注意什么</span></div>
+    </div>
+    <p class="foot">金色 = 交易/比较意图强，优先做。每个词写一篇问答体内容，30 个词就是一个月的选题。</p>
+  </div>
+</section>
+
+<!-- 11 PART 2 -->
+<section class="slide" data-min="16">
+  <div class="wrap center">
+    <div class="part">02</div>
+    <h1>自媒体：内容 + 主动触达</h1>
+    <p class="sub">同行视频下的评论区，就是一个不用花钱的线索池</p>
+  </div>
+</section>
+
+<!-- 12 评论区 -->
+<section class="slide" data-min="16-18">
+  <div class="wrap">
+    <div class="tag">评论区就是线索池</div>
+    <h2>每天都有人在别人的视频下面"举手"</h2>
+    <div class="grid c3">
+      <div class="card tea"><h3>普洱茶视频下</h3><div class="chat"><div class="q">"这饼多少钱？"</div><div class="q">"新手想入门，买什么好"</div><div class="q">"能寄样品吗"</div></div></div>
+      <div class="card coffee"><h3>咖啡庄园视频下</h3><div class="chat"><div class="q">"豆子哪里能买到？"</div><div class="q">"开店用量大，有批发价吗"</div><div class="q">"可以去庄园参观吗"</div></div></div>
+      <div class="card stay"><h3>旅居vlog下</h3><div class="chat"><div class="q">"住一个月多少钱？"</div><div class="q">"带父母去方便吗，附近有医院吗"</div><div class="q">"求个联系方式"</div></div></div>
+    </div>
+    <div class="quote">这些人已经被别人的内容教育过了，<b class="gold">只差一个人回答他</b>。同行花钱做内容，你在评论区接住需求。</div>
+  </div>
+</section>
+
+<!-- 13 触达流程 -->
+<section class="slide" data-min="18-20">
+  <div class="wrap">
+    <div class="tag">工具演示 · 增长黑客数字员工</div>
+    <h2>从扫评论到回复，AI 干活、人来拍板</h2>
+    <div class="flow">
+      <div class="step"><b>① 采集</b><span>按关键词搜<br>抖音/小红书爆款</span></div><div class="arrow">→</div>
+      <div class="step"><b>② 扫评论</b><span>提取评论人<br>评论内容、链接</span></div><div class="arrow">→</div>
+      <div class="step"><b>③ AI 意向打分</b><span>识别"问价/求购/<br>咨询"高意向评论</span></div><div class="arrow">→</div>
+      <div class="step"><b>④ 飞书审批</b><span>推送审批卡片<br>老板手机上点通过</span></div><div class="arrow">→</div>
+      <div class="step"><b>⑤ 用自己的号回复</b><span>本机浏览器执行<br>模拟真人节奏</span></div>
+    </div>
+    <div class="grid c2">
+      <div class="card"><h3>为什么在"你自己的电脑"上跑</h3><p>TrafficEngine 通过 CDP 客户端连接你本机已登录的浏览器，用你自己的账号操作，不用把账号密码交给任何人；电脑关了任务就排队等着。</p></div>
+      <div class="card"><h3>飞书里就能指挥</h3><p>在飞书群里发 <code>/worker hack 扫描 普洱康养</code>，数字员工开始扫描；线索自动进入"获客管理"，可一键同步飞书多维表格。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 话术 -->
+<section class="slide" data-min="20-21">
+  <div class="wrap">
+    <div class="tag">回复不是推销</div>
+    <h2>好的回复 = 先给价值，再留钩子</h2>
+    <div class="grid c3">
+      <div class="card tea"><h3>🍵 问"多少钱"</h3><div class="chat"><div class="q">✗ "加我微信，给你优惠价"</div><div class="a">✓ "这类易武古树一般看年份和山头，同样标'古树'价差能到5倍。我写了个辨别笔记在主页，新手先看再买不容易踩坑。"</div></div></div>
+      <div class="card coffee"><h3>☕ 问"哪里买"</h3><div class="chat"><div class="q">✗ "私信我"</div><div class="a">✓ "云南豆看烘焙日期最重要，超过一个月风味就掉了。我们是普洱庄园自烘，主页有每批的杯测记录可以参考。"</div></div></div>
+      <div class="card stay"><h3>🏡 问"一个月多少钱"</h3><div class="chat"><div class="q">✗ "便宜，来了就知道"</div><div class="a">✓ "普洱长住主要看含不含餐，我把住了一个月的真实账单拆开写在主页了，带父母的话附近医院距离也标了。"</div></div></div>
+    </div>
+    <p class="foot">AI 可以按这个结构批量起草回复，但每条在飞书里过一眼再发。</p>
+  </div>
+</section>
+
+<!-- 15 红线 -->
+<section class="slide" data-min="21-22">
+  <div class="wrap">
+    <div class="tag">必须守的规矩</div>
+    <h2 class="warn">主动触达的四条红线</h2>
+    <div class="grid c2">
+      <div class="card"><h3>1. 用自己的号，不养"群发小号"</h3><p>平台对新号、营销号限流最狠；自己的号有真实内容，回复才有人信。</p></div>
+      <div class="card"><h3>2. 限频率，像个人</h3><p>每个账号设每日上限，随机间隔，宁可少发。被判营销 = 号废了，前面的内容全白做。</p></div>
+      <div class="card"><h3>3. 只回应"举手"的人</h3><p>只回复明确提问、表达需求的人，不对无关用户群发私信骚扰。</p></div>
+      <div class="card"><h3>4. 不收集、不倒卖个人信息</h3><p>线索只用于回应本人需求，遵守个人信息保护法；康养涉及健康信息，更要谨慎，不做医疗功效承诺。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PART 3 -->
+<section class="slide" data-min="22">
+  <div class="wrap center">
+    <div class="part">03</div>
+    <h1>社交：让朋友替你说话</h1>
+    <p class="sub">陌生人说十句，不如朋友说一句"我买过，还行"</p>
+  </div>
+</section>
+
+<!-- 17 社交推荐 -->
+<section class="slide" data-min="22-24">
+  <div class="wrap">
+    <div class="tag">信任链</div>
+    <h2>社交推荐的两种做法</h2>
+    <div class="grid c2">
+      <div class="card leaf"><h3>A. 找"普通人"帮你种草（KOC/号主）</h3><p>不找贵的网红，找 1000~1 万粉的真实生活号：茶友、咖啡爱好者、退休旅居博主。</p>
+        <p style="margin-top:10px"><b style="color:var(--text)">工具：TrafficEngine 达人任务</b><br>发布招募任务（平台、报酬、招募人数）→ 号主接单 → 提交发布链接 → 审核结算。一单几十到几百元，比投流便宜、比广告可信。</p></div>
+      <div class="card tea"><h3>B. 让老客户带新客户</h3><p>你最好的推荐人，是已经买过、住过的人。关键是<b style="color:var(--text)">给他一个好开口的理由</b>，而不是只给返现。</p>
+        <p style="margin-top:10px">→ 分享出去的东西本身要有面子：一份茶样、一包新烘的豆、一张"带朋友来住"的体验券。</p></div>
+    </div>
+    <p class="foot">另外：AI 搜索也会抓小红书真实用户笔记——KOC 内容同时在帮你做 GEO。</p>
+  </div>
+</section>
+
+<!-- 18 三行业裂变 -->
+<section class="slide" data-min="24-25">
+  <div class="wrap">
+    <div class="tag">三个行业的推荐设计</div>
+    <h2>给老客一个"值得转发"的理由</h2>
+    <div class="grid c3">
+      <div class="card tea"><h3>🍵 普洱茶：茶友会</h3><ul><li>老客每单附 2 份"分享装"茶样，送朋友</li><li>每月线上品鉴会，老客带人免费参加</li><li>KOC：找茶友号做"盲品测评"</li></ul></div>
+      <div class="card coffee"><h3>☕ 普洱咖啡：庄园日</h3><ul><li>庄园采摘/烘焙体验日，老客带朋友同价</li><li>咖啡店客户：推荐同行开店送一批豆</li><li>KOC：探店号、露营号做"产地直送"开箱</li></ul></div>
+      <div class="card stay"><h3>🏡 康养旅居：老带新</h3><ul><li>住满一个月，推荐朋友入住双方各抵 3 晚</li><li>建"住客群"，让老住客回答新人问题</li><li>KOC：邀退休/数字游民博主免费试住拍真实vlog</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 闭环 -->
+<section class="slide" data-min="25-26">
+  <div class="wrap">
+    <div class="tag">把三条路串起来</div>
+    <h2>每一条线索，都要知道它从哪来</h2>
+    <div class="flow">
+      <div class="step"><b>关键词</b><span>普洱康养 月租</span></div><div class="arrow">→</div>
+      <div class="step"><b>内容</b><span>《一个月真实账单》</span></div><div class="arrow">→</div>
+      <div class="step"><b>平台</b><span>小红书 / 知乎</span></div><div class="arrow">→</div>
+      <div class="step"><b>UTM 链接</b><span>落地页表单<br>自动归因</span></div><div class="arrow">→</div>
+      <div class="step"><b>线索</b><span>飞书通知<br>多维表格跟进</span></div>
+    </div>
+    <div class="grid c3">
+      <div class="card"><h3>获客管理</h3><p>线索按状态/平台筛选，详情里看到完整归因链路和跟进记录。</p></div>
+      <div class="card"><h3>数据看板</h3><p>各平台浏览、点赞、评论、分享对比，内容加权排行，线索状态分布。</p></div>
+      <div class="card"><h3>反向优化</h3><p>哪个词、哪篇内容带来成交，就加大投入；没产出的词停掉。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 30天行动 -->
+<section class="slide" data-min="26-28">
+  <div class="wrap">
+    <div class="tag">回去就做</div>
+    <h2>30 天起步计划</h2>
+    <table>
+      <tr><th>时间</th><th>做什么</th><th>产出</th></tr>
+      <tr><td><b>第 1 周</b></td><td>列 30 个长尾词；问一遍豆包/DeepSeek，记下自己有没有被提到</td><td>关键词清单 + GEO 现状</td></tr>
+      <tr><td><b>第 2 周</b></td><td>挑 10 个交易/比较词，每词一篇问答体内容，铺小红书 + 知乎 + 百家号</td><td>30 篇内容上线</td></tr>
+      <tr><td><b>第 3 周</b></td><td>开始扫同行评论区，每天回复 10~20 条高意向评论（先给价值）</td><td>第一批主动线索</td></tr>
+      <tr><td><b>第 4 周</b></td><td>招 3~5 个 KOC 发真实体验；给老客设计一个"分享装/体验券"</td><td>口碑内容 + 转介绍机制</td></tr>
+      <tr><td><b>第 30 天</b></td><td>复盘：哪个词/哪条内容/哪个渠道出了线索，再问一遍 AI</td><td>下月加码方向</td></tr>
+    </table>
+    <p class="foot">一个人 + 工具，每天 1 小时可以跑起来；核心不是发得多，是持续、真实、可追踪。</p>
+  </div>
+</section>
+
+<!-- 21 怎么开始 -->
+<section class="slide" data-min="28-30">
+  <div class="wrap center">
+    <div class="tag">怎么开始</div>
+    <h1>打开 <span class="grad">user.aiseo114.com</span></h1>
+    <div class="flow" style="max-width:860px;margin-left:auto;margin-right:auto">
+      <div class="step"><b>注册登录</b><span>创建账号</span></div><div class="arrow">→</div>
+      <div class="step"><b>建项目</b><span>选目标：线索获取<br>填 CTA 和落地页</span></div><div class="arrow">→</div>
+      <div class="step"><b>连本机浏览器</b><span>安装 CDP 客户端<br>登录自己的号</span></div><div class="arrow">→</div>
+      <div class="step"><b>加关键词</b><span>一键全流程<br>开始跑</span></div>
+    </div>
+    <p class="sub" style="margin-top:36px">现场可以挑一家，用你的关键词跑一遍 👀<br><b class="gold">Q &amp; A</b></p>
+  </div>
+</section>
+
+<div class="nav"><button id="prev">← 上一页</button><button id="next">下一页 →</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('num').textContent=(i+1)+' / '+slides.length;
+  const m=slides[i].dataset.min;document.getElementById('mins').textContent=m?('⏱ 第 '+m+' 分钟'):'';
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='f')document.documentElement.requestFullscreen?.()});
+let x0=null;document.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)show(i+(d<0?1:-1));x0=null});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
