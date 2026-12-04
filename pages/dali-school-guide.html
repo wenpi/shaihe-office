@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大理选校指南</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* 布局：单栏阅读，扎染靛蓝为主色，学校以"档案卡"排列，可按流派筛选 */
+:root{
+  --bg:#f3f5f8; --paper:#ffffff; --ink:#1a2233; --muted:#5b6578; --line:#d9dfe8;
+  --indigo:#23408e; --indigo-soft:#e3e9f6; --warn:#a8551b; --warn-soft:#fbeee2; --ok:#2f7a4f;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1420; --paper:#171e2d; --ink:#e6eaf2; --muted:#9aa4b8; --line:#2a3447;
+  --indigo:#8fa8ec; --indigo-soft:#1f2b48; --warn:#f0a56b; --warn-soft:#3a2a1e; --ok:#7fcf9e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --paper:#171e2d; --ink:#e6eaf2; --muted:#9aa4b8; --line:#2a3447;
+  --indigo:#8fa8ec; --indigo-soft:#1f2b48; --warn:#f0a56b; --warn-soft:#3a2a1e; --ok:#7fcf9e; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,6vw,44px);font-weight:900}
+h2{font-size:24px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:var(--sans);font-size:13px;color:var(--indigo);letter-spacing:.1em;font-weight:700}
+h3{font-size:19px}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--indigo);font-weight:700}
+.lede{color:var(--muted);max-width:62ch}
+section{display:flex;flex-direction:column;gap:18px}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+/* 扎染纹样条 */
+.dye{height:10px;border-radius:2px;background:
+  radial-gradient(circle at 10px 5px,var(--bg) 2.5px,transparent 3px) 0 0/20px 10px,var(--indigo)}
+
+/* 特写 */
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.feature .meta{display:flex;flex-wrap:wrap;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.grid2>div{min-width:0}
+.k{font-size:12px;letter-spacing:.12em;color:var(--indigo);font-weight:700;margin-bottom:4px}
+ul{margin:0;padding-left:1.2em}
+li+li{margin-top:4px}
+.quote{font-family:var(--serif);font-size:17px;border-left:3px solid var(--indigo);padding-left:14px}
+
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--indigo-soft);color:var(--indigo);font-weight:500;white-space:nowrap}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--paper)}
+.filters button:focus-visible,summary:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+.schools{display:flex;flex-direction:column;gap:12px}
+.school{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.school header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.school header h3{margin-right:auto}
+.rows{display:grid;grid-template-columns:5.5em 1fr;gap:6px 14px;font-size:14px}
+.rows dt{color:var(--muted);font-size:13px}
+.rows dd{margin:0;min-width:0}
+.fee{font-variant-numeric:tabular-nums}
+
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:500}
+
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.risk div{background:var(--warn-soft);border-radius:6px;padding:14px 16px;font-size:14px}
+.risk b{color:var(--warn);display:block;margin-bottom:2px}
+
+.path{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.path>div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 18px}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:10px 0 4px;padding-left:1.4em}
+
+.ai{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.ai div{display:grid;grid-template-columns:9em 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ai b{font-family:var(--serif)}
+
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--indigo)}
+.src ul{columns:2;column-gap:28px}
+@media (max-width:640px){
+  .grid2,.path{grid-template-columns:1fr}
+  .ai div{grid-template-columns:1fr;gap:2px}
+  .src ul{columns:1}
+}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:14px">
+  <div class="eyebrow">大理 · 苍山洱海之间 · 2026 年 12 月整理</div>
+  <h1>大理选校指南</h1>
+  <p class="lede">给打算带孩子来大理游学或移居的家庭，把大理创新学校的理念、日常做法、收费和衔接风险放在一页里。收费多来自家长分享和媒体报道，学校都不公开价目，以探园时问到的为准。</p>
+  <div class="dye" aria-hidden="true"></div>
+</header>
+
+<section>
+  <h2><span class="no">先看这个</span>猫猫果儿：大理办得最久的一所</h2>
+  <div class="feature">
+    <div class="meta">
+      <span class="chip">2012 年创办</span><span class="chip">幼儿园 + 小学</span><span class="chip">混龄 · 生成课程</span><span class="chip">家长共治</span>
+    </div>
+    <p>创始人<strong>陈钢</strong>是杭州人，做过纪录片导演，在云南迪庆乡村办过十年支教学校。后来和妻子姗姗搬到大理开客栈、生孩子。2012 年 3 月，他和几个家长在客栈旁办起幼儿园，最初只有 4 个孩子。"猫猫果儿"是杭州话里"躲猫猫"的意思。之后家长众筹办了小学部，陈钢任校长。</p>
+    <p class="quote">"我们观察、记录孩子，找到他们的兴趣点，然后老师作为资源提供者去生成课程。"<br><span style="font-size:13px;color:var(--muted);font-family:var(--sans)">联合创办人姗姗</span></p>
+    <div class="grid2">
+      <div>
+        <div class="k">理念</div>
+        <ul>
+          <li>理论基础是建构主义，课程方法接近瑞吉欧：先发现问题，再由孩子的兴趣生成课程</li>
+          <li>只有三条规则：不伤害自己，不伤害别人，不破坏物品。另强调"时间、空间、物权"</li>
+          <li>老师不主导教学，是观察者、辅助者和资源提供者</li>
+          <li>用社区生态代替"花钱买教育"，孩子、家长、学校三方共建</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">怎么上课</div>
+        <ul>
+          <li>幼儿园混龄，大部分是探究式的生成课程</li>
+          <li>小学也混龄，按研究的问题临时组成任务小组，给每个孩子找合适的学伴</li>
+          <li>低年级没有教材、试卷，作业极少，有也在 iPad 上做</li>
+          <li>每周一整天外出课：爬苍山、骑车环洱海</li>
+          <li>期末考是有观察员陪同的长距离徒步，八九岁的孩子一天走 15 公里以上山路，途中测植物认知、逻辑、体能和野外生存</li>
+          <li>四年级"升级考"是一个人从大理去昆明，一路完成任务</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">怎么管</div>
+        <ul>
+          <li>所有家长都是小学"股东"，家委会定期开会</li>
+          <li>新生入学要全体家长认可，不是学校说了算</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">收费参考</div>
+        <ul class="fee">
+          <li>幼儿园长期生 3380 元/月，短期游学 5500 元/月（2021–22 年）</li>
+          <li>小学约 1.5 万元/学期，一年约 3 万（2023 年）</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="k" style="color:var(--warn)">要知道的问题</div>
+      <ul>
+        <li>陈钢本人承认低年级学科知识比公立学校弱，他认为四年级以后会追上。实际情况是：第一批孩子三四年级时乘法没掌握、认字少，外校考试满分 100 只考 20 分，家长集体焦虑，一个班几乎提前解散。</li>
+        <li>没有初中。第一届毕业时班里只剩 8 人，孩子后来去了体制内中学、国际学校、职校，也有辍学和出国的。</li>
+        <li>原教学楼建在农业用地上被拆，后来并入一所民办小学才有了合法身份。现在已开始布置纸质作业。</li>
+        <li>外教在园里待了多年，有家长反映英语氛围不强，外教常用中文和孩子交流。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">学校档案</span>其他创新学校</h2>
+  <p class="note">名单来自 2018–2026 年的报道，部分学校可能已停办或搬迁，探园前先确认。</p>
+  <div class="filters" role="group" aria-label="按流派筛选">
+    <button id="f-all" data-f="all" aria-pressed="true">全部</button>
+    <button id="f-nature" data-f="nature" aria-pressed="false">自然教育</button>
+    <button id="f-english" data-f="english" aria-pressed="false">外语环境</button>
+    <button id="f-waldorf" data-f="waldorf" aria-pressed="false">华德福 / 灵性</button>
+    <button id="f-ib" data-f="ib" aria-pressed="false">IB 体系</button>
+    <button id="f-primary" data-f="primary" aria-pressed="false">有小学</button>
+  </div>
+  <div class="schools" id="schools">
+
+    <article class="school" data-tags="nature english">
+      <header><h3>云朵</h3><span class="chip">2016 年</span><span class="chip">幼儿园</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>培养"自然、自主、自由"的孩子（创始人解红燕）</dd>
+        <dt>怎么上课</dt><dd>有 30 亩农场，在林地、马场、池边、田垄上课。每天 2–3 节：食育、木工、STEAM、骑马，其余时间自由探索。每天早上有英语老师，每周五大户外。按年龄分班，每班最多 15 人、3 位老师</dd>
+        <dt>收费</dt><dd class="fee">按周交费，有半天英文班和游学班</dd>
+        <dt>注意</dt><dd>2025 年的评价两极分化；曾暂停接收短期插班生</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="english nature primary">
+      <header><h3>稚游</h3><span class="chip">幼儿园 + 小学</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>自然教育 / 无围墙，加沉浸式英语</dd>
+        <dt>怎么上课</dt><dd>在一栋民居里，一楼幼儿园（约 26 个孩子），二楼小学。全天有外教，每天两节兴趣课，其余自由探索，每周两天户外</dd>
+        <dt>收费</dt><dd class="fee">未查到，归在创新园 3000–6000 元/月区间</dd>
+        <dt>适合</dt><dd>想要外语环境 + 户外的家庭，和"两岁双胞胎游学"的需求最接近</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="ib nature">
+      <header><h3>美森特</h3><span class="chip">托育 / 幼儿园</span><span class="chip">普惠认定</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>IB 体系 + 森林教育</dd>
+        <dt>怎么上课</dt><dd>森林学校，强调一对一看护，接受短期插班</dd>
+        <dt>收费</dt><dd class="fee">保育费 2200 元/月（2026 普惠上限）+ 餐费约 500 元；森林夏令营 5 天 2980 元</dd>
+        <dt>适合</dt><dd>两三岁小龄、预算有限又想要户外的家庭</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="ib">
+      <header><h3>彩虹王国</h3><span class="chip">幼儿园</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>IB 体系</dd>
+        <dt>收费</dt><dd class="fee">未查到，需探园</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="waldorf primary">
+      <header><h3>那美学校</h3><span class="chip">2010 年</span><span class="chip">灵性教育</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>创办人萧望野曾在广西山区（志愿者卢安克所在地）做了 7 年教育实验，用东方精神研究华德福，提倡灵性教育</dd>
+        <dt>怎么上课</dt><dd>最早设在大理古城东门城楼上，5 个孩子起步。白天溯溪，晚上篝火边打鼓唱歌，重音乐、色彩和艺术</dd>
+        <dt>收费</dt><dd class="fee">约 2013 年一年一万多元，现价未查到</dd>
+        <dt>注意</dt><dd>和苍山学堂并称大理新教育的起点，目前办学状态需核实</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="waldorf">
+      <header><h3>璞心 · 大理华德福</h3><span class="chip">华德福体系</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>华德福：按儿童发展阶段教学，幼儿期重模仿、节奏、手工和自由游戏，推迟读写和屏幕</dd>
+        <dt>收费</dt><dd class="fee">未查到具体课程和收费，需探园</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="primary nature">
+      <header><h3>苍山学堂</h3><span class="chip">2010 年</span><span class="chip warn">状态待核实</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>前新华社教育记者陈阵创办，目标是"中国的巴学园"</dd>
+        <dt>怎么上课</dt><dd>开在苍山半山腰</dd>
+        <dt>注意</dt><dd>早年因租地官司搬离桃溪谷，一度只剩两三个孩子。现在是否还在办没有查到</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="nature">
+      <header><h3>菜地 · 启萌森林</h3><span class="chip">自然教育</span></header>
+      <dl class="rows">
+        <dt>理念</dt><dd>自然教育 / 无围墙学校</dd>
+        <dt>收费</dt><dd class="fee">未查到，需探园</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="nature">
+      <header><h3>多彩美育馆</h3><span class="chip">两个校区</span><span class="chip">高端</span></header>
+      <dl class="rows">
+        <dt>怎么上课</dt><dd>下关校区做小龄托育；南五里桥"狐狸洞"校区做大龄自然教育</dd>
+        <dt>收费</dt><dd class="fee">环境和价格都属高端，具体需探园</dd>
+      </dl>
+    </article>
+
+    <article class="school" data-tags="english">
+      <header><h3>美国三叔</h3><span class="chip">全英浸润</span></header>
+      <dl class="rows">
+        <dt>怎么上课</dt><dd>全英文浸润式</dd>
+        <dt>收费</dt><dd class="fee">大理"天花板"价位</dd>
+        <dt>注意</dt><dd>家长普遍觉得性价比不高。两岁孩子学外语以听和接触为主，不一定需要这档</dd>
+      </dl>
+    </article>
+
+  </div>
+  <p class="note">往年报道还提到桃溪谷、蔬菜教育社区、银苍学堂、竹和田等，近况不明。</p>
+</section>
+
+<section>
+  <h2><span class="no">收费速查</span>花多少钱</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>类型</th><th>价格</th><th>来源与年份</th></tr></thead>
+    <tbody>
+      <tr><td>普惠托育（0–3 岁）</td><td>保育费 ≤ 2200 元/月，餐费约 500 元/月；半日托 ≤ 全日托 50%</td><td>大理市 2026 年第一批认定，共 14 家</td></tr>
+      <tr><td>创新幼儿园</td><td>3000–6000 元/月（含餐）</td><td>家长圈口径，2026</td></tr>
+      <tr><td>短期游学插班</td><td>2000 元/周起</td><td>媒体报道，2022</td></tr>
+      <tr><td>创新小学</td><td>约 3 万元/年（猫猫果儿）</td><td>媒体报道，2023</td></tr>
+      <tr><td>夏令营</td><td>5 天 2980 元；整月近 1 万元</td><td>2022–23</td></tr>
+      <tr><td>户外一日营</td><td>99 元起（肥泉山庄，4 岁以上）</td><td>2023</td></tr>
+      <tr><td>暑期短租</td><td>平时 3500–4800 元/月，7 月涨到 1.3–1.5 万元/月</td><td>2022</td></tr>
+      <tr><td>全家游学总开销</td><td>每月 3–5 万元</td><td>2022</td></tr>
+      <tr><td>公立小学</td><td>免费，门槛在居住证和积分</td><td>2026 招生公告</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="no">十几年的教训</span>选之前先想清楚</h2>
+  <div class="risk">
+    <div><b>基础学科没人兜底</b>低年级识字、计算、书写普遍落后，三四年级是家长焦虑的高峰</div>
+    <div><b>大多没有初中</b>高考要回户籍省，孩子迟早要回体制内、去国际学校或出国</div>
+    <div><b>转学有窗口期</b>有的学校四五年级以后不再接收转学生</div>
+    <div><b>流动性大</b>同学和老师来来去去，一届毕业只剩个位数</div>
+    <div><b>合规风险</b>办学资质、校舍用地都要核实，北京一土学校也在被终止资质</div>
+    <div><b>有退路的家庭过渡得最顺</b>保留城市学籍或负担得起国际学校的家庭，转回去最平稳</div>
+  </div>
+  <p class="note">也有乐观的反馈：2024 年一位家长说，身边转回公立学校的孩子适应期长短不一，但基本都能融入，学习动力也不错。现在常见的做法是在大理读半年到一年幼儿园，再回城市上小学。</p>
+</section>
+
+<section>
+  <h2><span class="no">按家庭情况</span>两条路线</h2>
+  <div class="path">
+    <div>
+      <h3>短期游学（如两岁双胞胎）</h3>
+      <ul>
+        <li>两岁学外语重在听和接触，选有外教、户外多、接受插班的园就够</li>
+        <li>可看：稚游、美森特、云朵（先问插班政策）</li>
+        <li>双胞胎问同胞优惠和师生比</li>
+        <li>插班名额和暑期房源都要提前订</li>
+      </ul>
+    </div>
+    <div>
+      <h3>举家移居（如 6、4、2 岁三个孩子）</h3>
+      <ul>
+        <li>4 岁和 2 岁：创新园或普惠托育都行，风险低</li>
+        <li>6 岁：先决定上公立还是创新小学，再选学校</li>
+        <li>上公立：2026 年规则要求居住证在入学前一年 12 月 31 日前签发，按积分统筹分配；初中要求在辖区小学读到毕业</li>
+        <li>折中：公立保学籍，周末和假期上自然营，风险最低</li>
+      </ul>
+      <p class="chip warn" style="white-space:normal;border-radius:6px;padding:8px 12px">若孩子 2027 年秋入学且规则不变，居住证要在 2026 年 12 月 31 日前办好。2027 年规则未发布，请尽快向当地教办确认</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">带去探园</span>问题清单</h2>
+  <details id="checklist" open>
+    <summary>12 个问题</summary>
+    <ol>
+      <li>有没有办学资质？校舍是不是合法用地？</li>
+      <li>师生比多少？每班几个孩子？</li>
+      <li>老师平均待了几年？今年走了几位？</li>
+      <li>外教是哪国人？每天在园几小时？和孩子说英语还是中文？</li>
+      <li>一天的作息是怎样的？户外时间多少？</li>
+      <li>收费包含什么？餐费、校车、材料费另算吗？</li>
+      <li>接受短期插班吗？最短多久？按周还是按月？</li>
+      <li>退费规则：中途离开怎么退？</li>
+      <li>同胞或多孩有优惠吗？</li>
+      <li>（小学）识字、计算怎么保证？有没有对照课标的检测？</li>
+      <li>（小学）学籍挂在哪？毕业生都去了哪里？</li>
+      <li>家长要参与多少？家委会怎么运作？</li>
+    </ol>
+  </details>
+</section>
+
+<section>
+  <h2><span class="no">往前看</span>AI 普及以后，新式教育该改哪里</h2>
+  <p class="lede">知识获取几乎免费之后，大理的自然、真实的人际关系、身体经验和社群更值钱了；过去的短板，也就是基础学科和衔接，恰好能用 AI 低成本补上。</p>
+  <div class="ai">
+    <div><b>守住基础</b><span>小学每天 20–30 分钟用 AI 自适应练习识字、计算、书写，对照国家课标定期检测，进度公开给家长</span></div>
+    <div><b>留下成长档案</b><span>用 AI 整理项目作品、观察日志和能力评估，对应到年级课标，转学时有一份对方看得懂的材料</span></div>
+    <div><b>外语重新分工</b><span>发音、语法、日常输入交给 AI 陪练；真人外教负责跨文化交流、户外真实对话、戏剧和项目合作，学费也能降下来</span></div>
+    <div><b>6 岁以下少屏幕</b><span>AI 给老师用：备课、观察记录、家园沟通，减轻事务负担，也有助于留住老师。孩子这边仍以自然和人际互动为主</span></div>
+    <div><b>大孩子做真项目</b><span>8 岁以上把 AI 当工具做洱海水质调查、白族扎染、农场经营、民宿导览。练提问、核实 AI 的答案、做出真东西</span></div>
+    <div><b>把衔接做成制度</b><span>资质和用地先合规；和公立、国际学校建立对接；家委会共治保留，但财务和教学质量指标要透明</span></div>
+    <div><b>游学打包</b><span>1 周到 6 个月的游学家庭最多，住宿、插班、营地、接送现在都要家长自己拼，可以做成标准化产品</span></div>
+  </div>
+</section>
+
+<section class="src">
+  <h2 style="font-size:18px"><span class="no">来源</span>参考资料</h2>
+  <ul>
+    <li><a href="https://www.lanchivc.com/8030/">猫猫果儿陈钢：我在大理12年</a></li>
+    <li><a href="https://www.neweekly.com.cn/article/shp1949750614">陈钢&amp;姗姗：希望孩子们比我们更幸福</a></li>
+    <li><a href="https://static.nfapp.southcn.com/content/201807/17/c1315955.html">没有成绩和排名的学校（南方+）</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/635521053">大理创新教育十年，第一代孩子怎么样了</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/44853328">猫猫果儿：一所幼儿园，就是一艘诺亚方舟</a></li>
+    <li><a href="https://news.qq.com/rain/a/20220802A09RYE00">在大理上学的小孩，我狠狠慕了</a></li>
+    <li><a href="https://www.thepaper.cn/newsDetail_forward_15544446">大理幼儿园太火了，我却有点失望</a></li>
+    <li><a href="https://m.163.com/dy/article/HH7QIL66051285EO.html">大理游学：换个地方继续"卷"</a></li>
+    <li><a href="http://m.iqdedu.com/45221">创新教育，大理凭什么赢了北上广</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/19587567">大理，新式教育乌托邦</a></li>
+    <li><a href="https://m.fx361.com/news/2019/0315/4878844.html">大理试验田：教育乌托邦的理想与现实</a></li>
+    <li><a href="https://weibo.com/2/detail/comos:niuvhum1823772">大理早教中心深度评测（2026）</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/637738840">大理一日营课程</a></li>
+    <li><a href="https://news.qq.com/rain/a/20220906A032KX00">带娃大理游学4年，放弃北京学籍</a></li>
+    <li><a href="https://m.thepaper.cn/newsDetail_forward_29648198">大理待了7年，原生态长大的孩子</a></li>
+    <li><a href="https://www.163.com/dy/article/KHT41E3B0556BFNP.html">一土学校办学资质将终止</a></li>
+    <li><a href="https://www.yndali.gov.cn/dlsrmzf/c106683/pc/content/2044614557220003840/content_2044614557220003840.html">大理镇 2026 年一年级招生公告</a></li>
+    <li><a href="http://www.yndali.gov.cn/dlsrmzf/c106744/pc/content/2044592300779167744/content_2044592300779167744.html">大理市 2026 年七年级招生公告</a></li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+document.querySelectorAll('.filters button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const f=b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('#schools .school').forEach(s=>{
+      s.hidden = f!=='all' && !s.dataset.tags.split(' ').includes(f);
+    });
+  });
+});
+</script>
